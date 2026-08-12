@@ -1,0 +1,19 @@
+{
+  "name": "plainsquare",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A social network with no algorithm, no recommendations, and no ads. Posts and comments in the order they were written.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test 'test/*.test.js'",
+    "seed": "node scripts/seed.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.116.0"
+  }
+}

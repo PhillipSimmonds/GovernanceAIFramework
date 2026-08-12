@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>PlainSquare</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%232f6f4e'/></svg>" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div id="app" class="app" hidden>
+      <header class="topbar">
+        <div class="topbar-inner">
+          <a class="wordmark" href="#/feed">PlainSquare</a>
+          <nav class="nav" id="nav">
+            <a href="#/feed" data-route="feed">Feed</a>
+            <a href="#/search" data-route="search">Search</a>
+            <a href="#/friends" data-route="friends">Friends<span class="badge" id="badge-friends" hidden></span></a>
+            <a href="#/chat" data-route="chat">Chat<span class="badge" id="badge-chat" hidden></span></a>
+            <a href="#/settings" data-route="settings">You</a>
+            <a href="#/moderation" data-route="moderation" id="nav-moderation" hidden>Moderation</a>
+          </nav>
+          <button class="linkish" id="signout">Sign out</button>
+        </div>
+      </header>
+      <main id="view" class="view"></main>
+      <footer class="footer">
+        <p>
+          No algorithm. No recommendations. No ads. Posts and comments appear in
+          the order they were written.
+        </p>
+      </footer>
+    </div>
+
+    <section id="gate" class="gate" hidden>
+      <div class="gate-card">
+        <h1>PlainSquare</h1>
+        <p class="lede">
+          A social network with no algorithm, no recommendations, and no ads.
+          Your feed is your friends' posts, in the order they wrote them.
+        </p>
+        <div class="tabs" role="tablist">
+          <button class="tab is-active" data-mode="signin" role="tab">Sign in</button>
+          <button class="tab" data-mode="register" role="tab">Create account</button>
+        </div>
+        <form id="gate-form" class="stack" autocomplete="on">
+          <label>
+            Handle
+            <input name="handle" required minlength="3" maxlength="24" autocomplete="username"
+                   pattern="[A-Za-z0-9_]{3,24}" placeholder="jane_doe" />
+          </label>
+          <label id="displayname-field" hidden>
+            Display name
+            <input name="displayName" maxlength="60" autocomplete="name" placeholder="Jane Doe" />
+          </label>
+          <label>
+            Password
+            <input name="password" type="password" required minlength="10"
+                   autocomplete="current-password" />
+          </label>
+          <p class="error" id="gate-error" hidden></p>
+          <button class="primary" type="submit" id="gate-submit">Sign in</button>
+        </form>
+        <p class="fineprint">
+          Passwords are hashed with scrypt. IP addresses are hashed before storage
+          and never kept in the clear.
+        </p>
+      </div>
+    </section>
+
+    <div id="toast" class="toast" hidden></div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
